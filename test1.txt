@@ -1,1 +1,63 @@
 Котов Илья
+
+#include<iostream>
+#include<stdlib.h>
+#include<time.h>
+
+using namespace ::std;
+
+int* form_array_A(int* B, int N, int* l) 
+{	int* A = new int[N];
+	*l = 0;
+
+	for (int i = 0; i < N; i++)
+	{
+		bool flag = true;
+		for (int k = 0; k < *l; k++)
+		{
+			if (B[i] == A[k])
+			{
+				flag = false;
+				break;
+			}
+		}
+		if (flag == true)
+		{
+			A[*l] = B[i];
+			(*l)++;
+		}
+	}
+	return A;
+}
+
+void main()
+{	system("chcp 1251");
+	int N;
+	srand(time(NULL));
+	int* B = NULL;
+	int* A = NULL;
+
+	printf("Введите число элементов массива: ");
+	scanf("%d", &N);
+	B = new int[N];
+
+	cout << "ввод контрольного примера" << endl;
+	cout << "Введите элементы массива B (" << N << " чисел): ";
+	for (int i = 0; i < N; i++) {
+		cin >> B[i];
+	}
+	cout << endl;
+
+	cout << "Массив B:" << endl;
+	for (int i = 0; i < N; i++)
+		cout << B[i] << " ";
+	cout << endl;
+
+	int l;
+	A = form_array_A(B, N, &l);
+
+	cout << "Массив A:" << endl;
+	for (int i = 0; i < l; i++)
+		cout << A[i] << " ";
+	cout << endl;
+}
